@@ -1,0 +1,4 @@
+{
+  "name": "NavDP (CPU baseline dev)",
+  "install": "bash .cursor/install.sh"
+}

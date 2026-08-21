@@ -14,6 +14,7 @@ import argparse
 parser = argparse.ArgumentParser()
 parser.add_argument("--port",type=int,default=8888)
 parser.add_argument("--checkpoint",type=str,default="/home/PJLAB/caiwenzhe/Desktop/navdp_bench/baselines/navdp/checkpoints/cross-waic-final4-125.ckpt")
+parser.add_argument("--device",type=str,default="cuda:0")
 args = parser.parse_known_args()[0]
 
 app = Flask(__name__)
@@ -35,7 +36,7 @@ def navdp_reset():
                                 heads=8,
                                 token_dim=384,
                                 navi_model=args.checkpoint,
-                                device='cuda:0')
+                                device=args.device)
         navdp_navigator.reset(batchsize,threshold)
     else:
         navdp_navigator.reset(batchsize,threshold)
