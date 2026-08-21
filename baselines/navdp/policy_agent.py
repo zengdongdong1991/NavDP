@@ -21,7 +21,7 @@ class NavDP_Agent:
         self.predict_size = predict_size
         self.image_size = image_size
         self.memory_size = memory_size
-        self.navi_former = NavDP_Policy(image_size,memory_size,predict_size,temporal_depth,heads,token_dim,device)
+        self.navi_former = NavDP_Policy(image_size,memory_size,predict_size,temporal_depth,heads,token_dim,device=device)
         self.navi_former.load_state_dict(torch.load(navi_model,map_location=self.device),strict=False)
         self.navi_former.to(self.device)
         self.navi_former.eval()

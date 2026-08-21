@@ -1,5 +1,6 @@
 *.ply
 __pycache__
+.venv/
 *.pth
 *.ckpt
 *.pt
